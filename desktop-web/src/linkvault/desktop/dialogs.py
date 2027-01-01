@@ -16,8 +16,9 @@ from PySide6.QtWidgets import (
 )
 
 from linkvault.config import DATA_DIR
+from linkvault.resources import resource_path
 
-EULA_PATH = Path(__file__).resolve().parents[4] / "EULA.md"
+EULA_PATH = resource_path("EULA.md")
 ACCEPTANCE_PATH = DATA_DIR / "eula-acceptance.json"
 
 

@@ -61,6 +61,29 @@ _READER_TAGS = {
 _READER_ATTRIBUTES = {"a": ["href", "title"], "code": ["class"]}
 
 
+def _server_command() -> list[str]:
+    """Return the server command for source execution or a frozen app."""
+    if getattr(sys, "frozen", False):
+        return [
+            sys.executable,
+            "--headless",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8768",
+        ]
+    return [
+        sys.executable,
+        "-m",
+        "uvicorn",
+        "linkvault.web.server:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8768",
+    ]
+
+
 def _safe_markdown(value: str) -> str:
     rendered = _MARKDOWN.render(value)
     return bleach.clean(
@@ -482,24 +505,17 @@ class MainWindow(QMainWindow):
     def _start_or_open_server(self) -> None:
         base_url = os.environ.get("LINKVAULT_PUBLIC_URL", "http://127.0.0.1:8768").rstrip("/")
         if self._server_process is None or self._server_process.poll() is not None:
-            source_root = str(Path(__file__).resolve().parents[2])
             environment = os.environ.copy()
-            current_path = environment.get("PYTHONPATH", "")
-            environment["PYTHONPATH"] = os.pathsep.join(
-                part for part in (source_root, current_path) if part
-            )
+            command = _server_command()
+            if not getattr(sys, "frozen", False):
+                source_root = str(Path(__file__).resolve().parents[2])
+                current_path = environment.get("PYTHONPATH", "")
+                environment["PYTHONPATH"] = os.pathsep.join(
+                    part for part in (source_root, current_path) if part
+                )
             try:
                 self._server_process = subprocess.Popen(
-                    [
-                        sys.executable,
-                        "-m",
-                        "uvicorn",
-                        "linkvault.web.server:app",
-                        "--host",
-                        "0.0.0.0",
-                        "--port",
-                        "8768",
-                    ],
+                    command,
                     env=environment,
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,

@@ -2,8 +2,20 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
-build/
+/build/
 dist/
+.venv-packaging/
+
+# LinkVault packaging inputs are tracked; generated distributions are not
+/desktop-web/build/windows/dist/
+/desktop-web/build/windows/work/
+/desktop-web/build/windows/Output/
+/desktop-web/build/windows/EULA.txt
+/desktop-web/build/linux/dist/
+/desktop-web/build/linux/work/
+/desktop-web/build/linux/output/
+/desktop-web/build/linux/package-root/
+/desktop-web/build/linux/archive-root/
 
 # Virtual environments and local tooling
 .venv/
@@ -43,3 +55,8 @@ Thumbs.db
 *.mp4
 *.mkv
 *.mov
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.deb
