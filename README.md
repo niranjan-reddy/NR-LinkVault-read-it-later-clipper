@@ -72,6 +72,21 @@ The server defaults to `0.0.0.0:8768` to support LAN pairing; use `--host 127.0.
 PYTHONPATH=src python -m pytest -q
 ```
 
+## Android app
+
+The standalone Android app is in `android/`. It uses Kotlin, Compose Material 3, Room FTS4, and on-device OkHttp/Jsoup extraction. Sharing a URL to LinkVault saves it locally before any optional sync; offline notes and reading progress remain available without a paired desktop. Pair with the desktop QR from the Sync screen or enter its `/api/v1` URL and API key manually. The API key is stored in private app preferences. The desktop protocol currently does not sync reading progress or deletions.
+
+Build with Android Studio or Gradle 8.9+ on JDK 17 after installing Android SDK platform 35:
+
+```bash
+cd android
+gradle testDebugUnitTest assembleDebug
+```
+
+With an emulator or device available, also run the Room instrumentation checks with `gradle connectedDebugAndroidTest`.
+
+For a LAN-only desktop node, Android requires HTTP cleartext traffic; use only a trusted network. Do not expose the unencrypted API key over untrusted Wi-Fi or the public internet; use a trusted VPN/Tailscale network or configure an HTTPS reverse proxy. The `.gitignore` excludes Android build artifacts, common large media/disk images, and the `large-files/` staging directory. Git ignore patterns cannot enforce a 100 MB per-file size threshold, so check large files before committing (for example, `find . -type f -size +100M -not -path './.git/*'`).
+
 ## Current workspace
 
-`desktop-web/` contains the Python clipper, offline tagger, SQLite/FTS5 repository, FastAPI reader/API, and PySide6 desktop reader. The Android workspace is not part of this repository yet. The default local database is shared by the desktop and web node, so changes made by either interface are visible to the other.
+`desktop-web/` contains the Python clipper, offline tagger, SQLite/FTS5 repository, FastAPI reader/API, and PySide6 desktop reader. `android/` contains the independent offline-capable Android client. The desktop and mobile libraries are separate local databases; only supported article fields are synchronized through the authenticated desktop API.

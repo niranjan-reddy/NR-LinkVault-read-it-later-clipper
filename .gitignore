@@ -27,3 +27,19 @@ htmlcov/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Android / Gradle outputs and local SDK configuration
+/android/.gradle/
+/android/local.properties
+/android/**/build/
+*.apk
+*.aab
+
+# Large downloaded or generated files (Git ignore rules cannot match by size)
+/large-files/
+*.iso
+*.img
+*.dmg
+*.mp4
+*.mkv
+*.mov
