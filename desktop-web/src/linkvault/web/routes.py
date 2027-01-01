@@ -1,0 +1,1 @@
+"""Server-rendered routes will be added with the web interface."""

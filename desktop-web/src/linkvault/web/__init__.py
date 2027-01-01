@@ -1,0 +1,1 @@
+"""FastAPI web and PWA package."""

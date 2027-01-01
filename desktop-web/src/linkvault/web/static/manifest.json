@@ -1,0 +1,8 @@
+{
+  "name": "LinkVault",
+  "short_name": "LinkVault",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#17191c",
+  "theme_color": "#17191c"
+}
