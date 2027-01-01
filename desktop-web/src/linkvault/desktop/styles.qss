@@ -1,1 +1,76 @@
-/* JetBrains Islands-inspired dark UI styles will be added with the desktop UI. */
+/* JetBrains Islands-inspired dark palette for the offline reader. */
+QWidget {
+    background-color: #1e2024;
+    color: #d7dae0;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 13px;
+}
+
+QMainWindow, QDialog {
+    background-color: #1e2024;
+}
+
+QToolBar {
+    background-color: #25282d;
+    border: 0;
+    border-bottom: 1px solid #363a41;
+    spacing: 7px;
+    padding: 8px;
+}
+
+QToolButton, QToolBar QToolButton, QPushButton {
+    background-color: #30343b;
+    border: 1px solid #41464f;
+    border-radius: 6px;
+    padding: 7px 11px;
+}
+
+QToolButton:hover, QPushButton:hover {
+    background-color: #3a4049;
+    border-color: #5f8ee4;
+}
+
+QLineEdit, QTextEdit, QTextBrowser, QTreeWidget, QListWidget {
+    background-color: #25282d;
+    border: 1px solid #383d45;
+    border-radius: 7px;
+    padding: 8px;
+    selection-background-color: #365b91;
+}
+
+QTreeWidget, QListWidget {
+    border: 0;
+    background-color: #202328;
+}
+
+QTreeWidget::item, QListWidget::item {
+    border-radius: 5px;
+    padding: 7px;
+}
+
+QTreeWidget::item:selected, QListWidget::item:selected {
+    background-color: #30425d;
+}
+
+QGroupBox {
+    border: 1px solid #383d45;
+    border-radius: 8px;
+    margin-top: 9px;
+    padding: 10px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 5px;
+}
+
+QStatusBar {
+    background-color: #25282d;
+    border-top: 1px solid #363a41;
+}
+
+QSplitter::handle {
+    background-color: #343840;
+    width: 1px;
+}

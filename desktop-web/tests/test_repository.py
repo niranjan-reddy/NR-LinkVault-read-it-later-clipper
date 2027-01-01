@@ -66,3 +66,16 @@ def test_empty_or_punctuated_search_is_safe(repository) -> None:
     assert repository.search("!!! ???") == []
     assert repository.search("") == []
     assert repository.search("useful !!!")[0].title == "Punctuation article"
+
+
+def test_unbounded_queries_return_more_than_api_page_size(repository) -> None:
+    for index in range(105):
+        repository.add(
+            Article(
+                title=f"Article {index}",
+                content_text="desktopsearchmarker",
+            )
+        )
+
+    assert len(repository.list_articles(limit=None)) == 105
+    assert len(repository.search("desktopsearchmarker", limit=None)) == 105

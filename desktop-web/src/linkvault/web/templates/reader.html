@@ -1,0 +1,20 @@
+{% if article %}
+<article class="reader-article">
+  <div class="reader-heading">
+    <p class="eyebrow">{{ article.site_name or "LINKVAULT READER" }}</p>
+    <h1>{{ article.title }}</h1>
+    <p class="reader-meta">{% if article.author %}{{ article.author }} · {% endif %}{{ article.read_time_min }} min read{% if article.url %} · <a href="{{ article.url }}" rel="noreferrer">Open original ↗</a>{% endif %}</p>
+    {% if article.tags %}<div class="tag-row">{% for tag in article.tags %}<a class="tag-pill" href="/?tag={{ tag|urlencode }}">{{ tag }}</a>{% endfor %}</div>{% endif %}
+  </div>
+  <div class="reader-columns">
+    <div class="article-content">{{ rendered_markdown|safe }}</div>
+    <form class="notes-box" action="/articles/{{ article.id }}/notes" method="post" hx-post="/articles/{{ article.id }}/notes" hx-target="#note-status">
+      <label for="user-notes">Personal notes</label>
+      <textarea id="user-notes" name="user_notes" rows="12" placeholder="Your private notes…">{{ article.user_notes }}</textarea>
+      <div class="notes-actions"><button type="submit">Save notes</button><span id="note-status" role="status"></span></div>
+    </form>
+  </div>
+</article>
+{% else %}
+<div class="welcome-state"><span class="welcome-mark">↗</span><p class="eyebrow">YOUR PERSONAL ARCHIVE</p><h1>Keep the good stuff.</h1><p>Clip pages, read without the noise, and keep notes with your library.</p></div>
+{% endif %}

@@ -1,5 +1,52 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LinkVault</title></head>
-<body><main><h1>LinkVault</h1><p>Your local-first reading library.</p></main></body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191c">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/htmx.min.js"></script>
+  <title>LinkVault — your library</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">LinkVault</a>
+    <form id="clip-form" class="quick-clip" action="/clip" method="post" hx-post="/clip" hx-target="#clip-result">
+      <label class="visually-hidden" for="clip-url">Quick Clip URL</label>
+      <input id="clip-url" name="url" type="url" placeholder="Paste a URL to clip…" value="{{ clip_url }}" required>
+      <button type="submit">Save link</button>
+    </form>
+    <div id="clip-result" role="status" aria-live="polite"></div>
+  </header>
+  <main class="workspace">
+    <aside class="library-panel" aria-label="Saved articles">
+      <div class="panel-heading"><div><p class="eyebrow">YOUR LIBRARY</p><h1>Read later</h1></div><span class="count">{{ articles|length }}</span></div>
+      <label class="visually-hidden" for="search">Search your library</label>
+      <input id="search" class="search" name="q" type="search" placeholder="Search titles, text, notes…"
+        value="{{ query }}" hx-get="/search" hx-trigger="input changed delay:180ms, search" hx-target="#article-list">
+      {% if tag_filter %}<p class="filter-note">Tag: <strong>{{ tag_filter }}</strong> <a href="/">Clear</a></p>{% endif %}
+      <ul id="article-list" class="article-list">
+        {% include "article_list.html" %}
+      </ul>
+      <div class="library-footer">
+        <p>Drag this link to your bookmarks bar:</p>
+        <a class="bookmarklet" href="{{ bookmarklet }}" title="Drag to your bookmarks bar">Clip this page</a>
+      </div>
+    </aside>
+    <section id="reader" class="reader-panel" aria-label="Article reader">
+      {% include "reader.html" %}
+    </section>
+  </main>
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+    const clipUrl = new URLSearchParams(location.search).get('clip');
+    if (clipUrl) {
+      document.getElementById('clip-url').value = clipUrl;
+      history.replaceState(null, '', '/');
+      document.getElementById('clip-form').requestSubmit();
+    }
+  </script>
+</body>
 </html>

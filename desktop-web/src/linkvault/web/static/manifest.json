@@ -1,8 +1,14 @@
 {
   "name": "LinkVault",
   "short_name": "LinkVault",
+  "description": "A local-first offline reading library",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#17191c",
-  "theme_color": "#17191c"
+  "theme_color": "#17191c",
+  "icons": [
+    {"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
 }

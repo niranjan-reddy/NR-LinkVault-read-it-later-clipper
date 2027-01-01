@@ -1,0 +1,39 @@
+LinkVault Personal & Non-Profit License
+Copyright (c) 2027 LinkVault contributors
+
+This software is provided under the terms of the LinkVault Personal & Non-Profit
+End User License Agreement in EULA.md. The EULA is incorporated into this
+license by reference; if this file and the EULA conflict, the EULA controls to
+the extent permitted by applicable law.
+
+Permission is granted to install and use this software solely for personal,
+non-commercial purposes. A non-profit organization may use it only for its
+internal, non-commercial activities. No commercial use is permitted, including
+paid or ad-supported services, commercial hosting, resale, rental, or use in a
+business for profit.
+
+Redistribution is prohibited, whether for consideration or free of charge.
+You may not publish, distribute, sublicense, sell, rent, host for third
+parties, or provide copies of the original or modified software without prior
+written permission from the rights holder. A separate written license may
+authorize additional uses.
+
+The software is supplied free of charge and without a promise of support,
+maintenance, fitness, or uninterrupted operation. Liability is governed by
+applicable law and the EULA, including the legally applicable rules concerning
+gratuitous transfers (in particular §§ 521 and 599 BGB where their respective
+legal requirements are met). Nothing in this license excludes liability that
+cannot legally be excluded, including liability for intent, gross negligence,
+injury to life, body or health, fraud, expressly given guarantees, or mandatory
+product liability. Statutory user rights remain unaffected, including the
+applicable exceptions under §§ 69d and 69e UrhG.
+
+The database, notes, API key, and search index are stored locally by default.
+Network clipping contacts the requested website; enabling the optional web or
+sync server exposes the configured services to the network. The user is
+responsible for protecting the API key, choosing a secure deployment, and
+ensuring the lawfulness of content they save or share.
+
+This license is a project draft, not legal advice. It must be reviewed by
+qualified German/EU counsel before public distribution. German law applies,
+subject to mandatory consumer protection rules.

@@ -69,7 +69,7 @@ class ArticleRepository:
         return self._from_row(row) if row else None
 
     def list_articles(
-        self, limit: int = 50, offset: int = 0, since: datetime | None = None
+        self, limit: int | None = 50, offset: int = 0, since: datetime | None = None
     ) -> list[Article]:
         """List newest articles, optionally including updates at or after `since`."""
         parameters: list[object] = []
@@ -80,8 +80,15 @@ class ArticleRepository:
             since_value = since.astimezone(timezone.utc).isoformat(timespec="microseconds")
             query += " WHERE updated_at >= ?"
             parameters.append(since_value)
-        query += " ORDER BY updated_at DESC, id DESC LIMIT ? OFFSET ?"
-        parameters.extend((max(1, min(limit, 100)), max(0, offset)))
+        query += " ORDER BY updated_at DESC, id DESC"
+        if limit is not None:
+            query += " LIMIT ?"
+            parameters.append(max(1, limit))
+        if offset > 0:
+            if limit is None:
+                query += " LIMIT -1"
+            query += " OFFSET ?"
+            parameters.append(offset)
         rows = self.connection.execute(query, parameters).fetchall()
         return [self._from_row(row) for row in rows]
 
@@ -138,17 +145,19 @@ class ArticleRepository:
         self.connection.commit()
         return cursor.rowcount > 0
 
-    def search(self, query: str, limit: int = 50) -> list[Article]:
+    def search(self, query: str, limit: int | None = 50) -> list[Article]:
         """Search indexed fields, treating punctuation as separators, not FTS syntax."""
         tokens = _SEARCH_TOKEN.findall(query)
         if not tokens:
             return []
         safe_query = " AND ".join(f'"{token.replace(chr(34), chr(34) * 2)}"' for token in tokens)
-        rows = self.connection.execute(
-            """SELECT articles.* FROM articles_fts
+        statement = """SELECT articles.* FROM articles_fts
             JOIN articles ON articles.id = articles_fts.rowid
             WHERE articles_fts MATCH ?
-            ORDER BY bm25(articles_fts), articles.id DESC LIMIT ?""",
-            (safe_query, max(1, limit)),
-        ).fetchall()
+            ORDER BY bm25(articles_fts), articles.id DESC"""
+        parameters: tuple[object, ...] = (safe_query,)
+        if limit is not None:
+            statement += " LIMIT ?"
+            parameters += (max(1, limit),)
+        rows = self.connection.execute(statement, parameters).fetchall()
         return [self._from_row(row) for row in rows]

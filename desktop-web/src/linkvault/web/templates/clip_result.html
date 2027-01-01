@@ -1,0 +1,5 @@
+{% if error %}
+<span class="clip-error">Clip failed: {{ error }}</span>
+{% elif article %}
+<span class="clip-success">{{ "Already saved" if not created else "Saved" }}: <a href="/?article_id={{ article.id }}">{{ article.title }}</a></span>
+{% endif %}

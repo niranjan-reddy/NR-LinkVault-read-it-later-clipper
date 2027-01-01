@@ -1,0 +1,11 @@
+{% for article in articles %}
+<li class="article-row">
+  <a class="article-link" href="/?article_id={{ article.id }}" hx-get="/articles/{{ article.id }}" hx-target="#reader" hx-push-url="true">
+    <span class="article-title">{{ article.title }}</span>
+    <span class="article-meta">{{ article.site_name or article.url or "Offline note" }} · {{ article.read_time_min }} min</span>
+    {% if article.tags %}<span class="tag-row">{% for tag in article.tags[:4] %}<span class="tag-pill">{{ tag }}</span>{% endfor %}</span>{% endif %}
+  </a>
+</li>
+{% else %}
+<li class="empty-state">No saved articles yet. Clip a URL to start your library.</li>
+{% endfor %}
